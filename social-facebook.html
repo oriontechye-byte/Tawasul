@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>تحويل إلى فيسبوك</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>يتم تحويلك إلى صفحة فيسبوك مركز التواصل...</h2>
+    <p>إذا لم يتم التحويل تلقائياً خلال ثوانٍ، <a id="fallbackLink" href="#">اضغط هنا</a></p>
+
+    <script>
+        let settings = {};
+        try {
+            settings = JSON.parse(localStorage.getItem("tawasul_settings") || "{}");
+        } catch (e) {
+            settings = {};
+        }
+
+        const fb = settings.facebook || "https://www.facebook.com/share/1D1SEQrtax/";
+        document.getElementById("fallbackLink").href = fb;
+        window.location.replace(fb);
+    </script>
+</body>
+
+</html>

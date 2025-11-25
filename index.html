@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز التواصل | فخامة التكنولوجيا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="./assets/logo.png" alt="Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>مركز التواصل</h1>
+                    <span>لخدمات الجوال</span>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#hero" class="active">الرئيسية</a></li>
+                <li><a href="#products">المتجر</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+                <li><a href="CRUDS/crud.html">تكليف js</a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="admin/login.html" class="icon-btn" title="لوحة التحكم"><i class="fas fa-user-shield"></i></a>
+                <a href="whatsapp.html" class="gold-btn">تواصل الآن <i class="fab fa-whatsapp"></i></a>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h2 class="animate-up">تميز مع التكنولوجيا الحديثة</h2>
+            <h1 class="animate-up delay-1">أحدث الهواتف وإكسسوارات النخبة</h1>
+            <p class="animate-up delay-2">وجهتك الأولى في مأرب للحصول على أفخم الأجهزة الذكية والخدمات المتميزة.</p>
+            <div class="hero-btns animate-up delay-3">
+                <a href="#products" class="btn-primary">تصفح المنتجات</a>
+                <a href="#about" class="btn-secondary">تعرف علينا</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-box">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>+500</h3>
+                <p>منتج أصلي</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-users"></i>
+                <h3>+1000</h3>
+                <p>عميل سعيد</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-medal"></i>
+                <h3>100%</h3>
+                <p>ضمان الجودة</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section slider-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-title">عروضنا</span>
+                <h2>خصومات حصرية ومميزة</h2>
+                <div class="line"></div>
+            </div>
+            <div id="adCarousel" class="luxury-carousel">
+            </div>
+            <div class="carousel-indicators" id="adDots"></div>
+        </div>
+    </section>
+
+    <section class="section products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-title">تسوق الآن</span>
+                <h2>منتجاتنا المميزة</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <select id="categoryFilter" class="category-select">
+                    <option value="all">كل الأقسام</option>
+                    </select>
+            </div>
+
+            <div id="featuredProducts" class="products-grid">
+            </div>
+
+            <div id="noProductsMsg" style="display:none; text-align:center; color:#888; margin-top:20px;">
+                لا توجد منتجات تطابق بحثك حالياً.
+            </div>
+        </div>
+    </section>
+
+    <section class="section about-section" id="about">
+        <div class="container about-container">
+            <div class="about-image">
+                <img src="./assets/about-img.jpg" onerror="this.src='https://images.unsplash.com/photo-1556656793-0275bada8d53?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'" alt="من نحن">
+                <div class="experience-badge">
+                    <span>10+</span> سنوات خبرة
+                </div>
+            </div>
+            <div class="about-text">
+                <span class="sub-title">قصتنا</span>
+                <h2>الريادة في عالم الاتصالات</h2>
+                <p>نحن في مركز التواصل نسعى لتقديم تجربة تسوق استثنائية. لا نبيع مجرد هواتف، بل نقدم حلولاً تقنية متكاملة تناسب نمط حياتك العصري.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> منتجات أصلية 100%</li>
+                    <li><i class="fas fa-check-circle"></i> خدمات ما بعد البيع متميزة</li>
+                    <li><i class="fas fa-check-circle"></i> أسعار منافسة وعروض مستمرة</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <h3>مركز التواصل</h3>
+                    <p class="footer-desc">وجهتك الأولى لكل ما يتعلق بعالم الجوالات والإكسسوارات الذكية في اليمن.</p>
+                    <div class="social-icons">
+                        <a href="social-facebook.html" class="fb"><i class="fab fa-facebook-f"></i></a>
+                        <a href="social-instagram.html" class="ig"><i class="fab fa-instagram"></i></a>
+                        <a href="whatsapp.html" class="wa"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#products">المتجر</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="admin/login.html">دخول الموظفين</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col contact-info">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <span id="footerAddr">اليمن - مأرب</span></li>
+                        <li><i class="fas fa-phone-alt"></i> <a href="#" id="footerPhone">777764730</a></li>
+                        <li><i class="fas fa-envelope"></i> info@tawasul.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 مركز التواصل لخدمات الجوال. جميع الحقوق محفوظة.</p>
+                <p class="designer">تصميم وتطوير: <a href="https://wa.me/967771471227" target="_blank">م/ عبد الغني الغانمي</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | مركز التواصل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== تنسيقات CSS الفاخرة ==================== */
+        
+         :root {
+            --primary: #b30000;
+            --primary-dark: #800000;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-white: #f8fafc;
+            --text-gray: #94a3b8;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            display: flex;
+            min-height: 100vh;
+        }
+        /* القائمة الجانبية */
+        
+        .sidebar {
+            width: 260px;
+            background-color: var(--card-bg);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            right: 0;
+            top: 0;
+            z-index: 100;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .brand {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .menu-list {
+            list-style: none;
+            flex: 1;
+        }
+        
+        .menu-list li {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--text-gray);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        
+        .menu-list li:hover,
+        .menu-list li.active {
+            background: rgba(179, 0, 0, 0.1);
+            color: var(--primary);
+        }
+        
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+        /* المحتوى الرئيسي */
+        
+        .main-content {
+            flex: 1;
+            margin-right: 260px;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            color: #fff;
+        }
+        
+        .btn-main {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(179, 0, 0, 0.3);
+        }
+        
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(179, 0, 0, 0.5);
+        }
+        /* الجداول */
+        
+        .table-container {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            text-align: right;
+            padding: 15px;
+            color: var(--primary);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            vertical-align: middle;
+        }
+        
+        .thumb {
+            width: 60px;
+            height: 40px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: 0.2s;
+        }
+        
+        .edit {
+            background: #3b82f6;
+        }
+        
+        .delete {
+            background: var(--danger);
+        }
+        
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+        /* المودال */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.show {
+            display: flex;
+            animation: popup 0.3s ease;
+        }
+        
+        @keyframes popup {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            width: 500px;
+            max-width: 90%;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+        
+        .close-modal:hover {
+            color: var(--danger);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-dark);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #fff;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+        
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .row .form-group {
+            flex: 1;
+        }
+        
+        .upload-box {
+            border: 2px dashed var(--primary);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: rgba(179, 0, 0, 0.05);
+        }
+        
+        .upload-box:hover {
+            background: rgba(179, 0, 0, 0.1);
+        }
+        
+        .upload-box i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .active-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+        
+        .inactive-badge {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+        
+        .tab-section {
+            display: none;
+        }
+        
+        .tab-section.active {
+            display: block;
+        }
+        /* زر التنظيف الأنيق */
+        
+        .clean-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+        
+        .clean-btn:hover {
+            background: var(--danger);
+            color: #fff;
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 15px 5px;
+            }
+            .brand span,
+            .menu-list span,
+            .logout-btn span {
+                display: none;
+            }
+            .brand,
+            .logout-btn {
+                justify-content: center;
+            }
+            .menu-list li {
+                justify-content: center;
+            }
+            .main-content {
+                margin-right: 70px;
+                padding: 15px;
+            }
+            .header-bar {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand"><i class="fas fa-gem"></i> <span>لوحة التحكم</span></div>
+        <ul class="menu-list">
+            <li class="active" onclick="switchTab('products', this)">
+                <i class="fas fa-box-open"></i> <span>المنتجات</span>
+            </li>
+            <li onclick="switchTab('ads', this)">
+                <i class="fas fa-images"></i> <span>الإعلانات</span>
+            </li>
+            <li onclick="switchTab('settings', this)">
+                <i class="fas fa-cogs"></i> <span>الإعدادات</span>
+            </li>
+        </ul>
+        <div class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> <span>تسجيل خروج</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section id="products-tab" class="tab-section active">
+            <div class="header-bar">
+                <h2>📦 إدارة المنتجات</h2>
+                <button class="btn-main" onclick="openProductModal()"><i class="fas fa-plus"></i> منتج جديد</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>الاسم</th>
+                            <th>السعر</th>
+                            <th>القسم</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="ads-tab" class="tab-section">
+            <div class="header-bar">
+                <h2>📢 إدارة الإعلانات</h2>
+                <button class="btn-main" onclick="openAdModal()"><i class="fas fa-plus"></i> إعلان جديد</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>العنوان</th>
+                            <th>النص</th>
+                            <th>الحالة</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="settings-tab" class="tab-section">
+            <div class="header-bar">
+                <h2>⚙️ إعدادات المتجر</h2>
+                <button class="btn-main" onclick="saveSettings()"><i class="fas fa-save"></i> حفظ</button>
+            </div>
+            <div class="modal-content" style="max-width: 600px; margin: 0 auto;">
+                <div class="form-group"><label>رقم المحل</label><input type="text" id="setPhone"></div>
+                <div class="form-group"><label>واتساب</label><input type="text" id="setWhatsapp"></div>
+                <hr style="border-top:1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+                <div class="form-group"><label style="color:var(--primary)">تغيير كلمة المرور</label><input type="text" id="setAdminPass"></div>
+
+                <button onclick="factoryReset()" class="clean-btn">
+                    <i class="fas fa-trash-restore"></i> تنظيف الذاكرة (حل المشاكل)
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('productModal')">&times;</span>
+            <h3 id="pModalTitle" style="margin-bottom:20px; color:var(--primary)">منتج جديد</h3>
+            <input type="hidden" id="pId">
+            <div class="form-group">
+                <label>صورة المنتج</label>
+                <div class="upload-box" onclick="document.getElementById('pImgFile').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>اختر صورة</p>
+                    <input type="file" id="pImgFile" accept="image/*" hidden onchange="handleImage(this, 'pPreview')">
+                </div>
+                <center><img id="pPreview" src="" style="width:100px; margin-top:10px; display:none; border-radius:10px"></center>
+            </div>
+            <div class="form-group"><label>الاسم</label><input type="text" id="pName"></div>
+            <div class="row">
+                <div class="form-group"><label>السعر</label><input type="number" id="pPrice"></div>
+                <div class="form-group"><label>خصم</label><input type="number" id="pDisc"></div>
+            </div>
+            <div class="form-group"><label>القسم</label><input type="text" id="pCat" list="catList"></div>
+            <datalist id="catList"><option value="جوالات"><option value="سماعات"><option value="إكسسوارات"></datalist>
+            <button class="btn-main" style="width:100%; justify-content:center" onclick="saveProduct()">حفظ المنتج</button>
+        </div>
+    </div>
+
+    <div id="adModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('adModal')">&times;</span>
+            <h3 id="adModalTitle" style="margin-bottom:20px; color:var(--primary)">إعلان جديد</h3>
+            <input type="hidden" id="adId">
+            <div class="form-group">
+                <label>صورة الإعلان (الخلفية)</label>
+                <div class="upload-box" onclick="document.getElementById('adImgFile').click()">
+                    <i class="fas fa-image"></i>
+                    <p>اختر صورة</p>
+                    <input type="file" id="adImgFile" accept="image/*" hidden onchange="handleImage(this, 'adPreview')">
+                </div>
+                <center><img id="adPreview" src="" style="width:100px; margin-top:10px; display:none; border-radius:10px"></center>
+            </div>
+            <div class="form-group"><label>العنوان الرئيسي</label><input type="text" id="adTitle"></div>
+            <div class="form-group"><label>النص الفرعي</label><input type="text" id="adText"></div>
+            <button class="btn-main" style="width:100%; justify-content:center" onclick="saveAd()">حفظ الإعلان</button>
+        </div>
+    </div>
+
+    <script>
+        const KEYS = {
+            products: "alt_products",
+            ads: "alt_ads",
+            settings: "alt_settings",
+            adminPass: "alt_admin_password"
+        };
+
+        // التحقق من تسجيل الدخول (قم بإلغاء التعليق إذا كان لديك صفحة دخول)
+        if (!sessionStorage.getItem('admin_logged')) {
+            // window.location.href = 'login.html';
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderProducts();
+            renderAds();
+            loadSettings();
+        });
+
+        // ==================== دوال الصور والضغط (المحسنة) ====================
+
+        function handleImage(input, imgId) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = function(event) {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+
+                        // تقليل الأبعاد بقوة لتوفير المساحة (300 بكسل)
+                        const MAX_WIDTH = 300;
+                        const scaleSize = MAX_WIDTH / img.width;
+                        canvas.width = MAX_WIDTH;
+                        canvas.height = img.height * scaleSize;
+
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                        // ضغط الجودة إلى 50%
+                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.5);
+
+                        const previewEl = document.getElementById(imgId);
+                        previewEl.src = compressedDataUrl;
+                        previewEl.style.display = 'block';
+
+                        // حفظ الصورة المضغوطة
+                        input.dataset.compressed = compressedDataUrl;
+                    }
+                }
+            }
+        }
+
+        // ==================== إدارة المنتجات ====================
+
+        function saveProduct() {
+            try {
+                const idx = document.getElementById('pId').value;
+                const fileInput = document.getElementById('pImgFile');
+                const list = getProducts();
+
+                const name = document.getElementById('pName').value;
+                const price = document.getElementById('pPrice').value;
+
+                if (!name || !price) {
+                    alert("الرجاء إدخال الاسم والسعر");
+                    return;
+                }
+
+                // تحديد الصورة: الجديدة المضغوطة أو القديمة
+                let finalImage = "";
+                if (fileInput.dataset.compressed) {
+                    finalImage = fileInput.dataset.compressed;
+                } else if (idx != "-1" && list[idx]) {
+                    finalImage = list[idx].image;
+                }
+
+                const obj = {
+                    id: (idx == "-1") ? Date.now() : list[idx].id,
+                    name: name,
+                    price: Number(price),
+                    discountPrice: Number(document.getElementById('pDisc').value),
+                    category: document.getElementById('pCat').value,
+                    image: finalImage
+                };
+
+                if (idx == "-1") list.push(obj);
+                else list[idx] = obj;
+
+                localStorage.setItem(KEYS.products, JSON.stringify(list));
+
+                closeModal('productModal');
+                renderProducts();
+                alert("تم الحفظ ✅");
+
+                // تنظيف
+                fileInput.value = "";
+                delete fileInput.dataset.compressed;
+
+            } catch (e) {
+                console.error(e);
+                // التعامل مع خطأ امتلاء الذاكرة
+                if (e.name === 'QuotaExceededError' || e.code === 22) {
+                    alert("⚠️ ذاكرة المتصفح ممتلئة! يرجى حذف بعض المنتجات القديمة أو استخدام زر التنظيف في الإعدادات.");
+                } else {
+                    alert("خطأ غير متوقع: " + e.message);
+                }
+            }
+        }
+
+        function getProducts() {
+            try {
+                return JSON.parse(localStorage.getItem(KEYS.products) || "[]");
+            } catch {
+                return [];
+            }
+        }
+
+        function renderProducts() {
+            const tbody = document.getElementById('productsBody');
+            const data = getProducts();
+            tbody.innerHTML = '';
+            if (!data.length) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:#aaa">لا توجد منتجات</td></tr>';
+
+            data.forEach((p, i) => {
+                const imgDisplay = p.image ? p.image : 'https://via.placeholder.com/60?text=No+Img';
+                tbody.innerHTML += `
+                    <tr>
+                        <td><img src="${imgDisplay}" class="thumb"></td>
+                        <td>${p.name}</td>
+                        <td>${p.price}</td>
+                        <td>${p.category}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn-icon edit" onclick="openProductModal(${i})"><i class="fas fa-pen"></i></button>
+                                <button class="btn-icon delete" onclick="deleteProduct(${i})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function deleteProduct(i) {
+            if (confirm("حذف المنتج؟")) {
+                const l = getProducts();
+                l.splice(i, 1);
+                localStorage.setItem(KEYS.products, JSON.stringify(l));
+                renderProducts();
+            }
+        }
+
+        // ==================== إدارة الإعلانات ====================
+
+        function saveAd() {
+            try {
+                const idx = document.getElementById('adId').value;
+                const fileInput = document.getElementById('adImgFile');
+                const list = getAds();
+
+                let finalImage = "";
+                if (fileInput.dataset.compressed) {
+                    finalImage = fileInput.dataset.compressed;
+                } else if (idx != "-1" && list[idx]) {
+                    finalImage = list[idx].image;
+                }
+
+                const obj = {
+                    id: (idx == "-1") ? Date.now() : list[idx].id,
+                    title: document.getElementById('adTitle').value,
+                    text: document.getElementById('adText').value,
+                    active: true,
+                    image: finalImage
+                };
+
+                if (idx == "-1") list.push(obj);
+                else list[idx] = obj;
+
+                localStorage.setItem(KEYS.ads, JSON.stringify(list));
+                closeModal('adModal');
+                renderAds();
+                alert("تم الحفظ ✅");
+
+                fileInput.value = "";
+                delete fileInput.dataset.compressed;
+
+            } catch (e) {
+                if (e.name === 'QuotaExceededError') {
+                    alert("⚠️ الذاكرة ممتلئة! لا يمكن حفظ الصورة.");
+                } else {
+                    alert("خطأ: " + e.message);
+                }
+            }
+        }
+
+        function getAds() {
+            try {
+                return JSON.parse(localStorage.getItem(KEYS.ads) || "[]");
+            } catch {
+                return [];
+            }
+        }
+
+        function renderAds() {
+            const tbody = document.getElementById('adsBody');
+            const data = getAds();
+            tbody.innerHTML = '';
+            if (!data.length) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:#aaa">لا توجد إعلانات</td></tr>';
+            data.forEach((ad, i) => {
+                const imgDisplay = ad.image ? ad.image : 'https://via.placeholder.com/60?text=No+Img';
+                tbody.innerHTML += `<tr>
+                    <td><img src="${imgDisplay}" class="thumb"></td>
+                    <td>${ad.title}</td>
+                    <td>${ad.text}</td>
+                    <td><span class="status-badge ${ad.active ? 'active-badge' : 'inactive-badge'}">${ad.active ? 'نشط' : 'متوقف'}</span></td>
+                    <td>
+                        <div class="actions">
+                            <button class="btn-icon edit" onclick="openAdModal(${i})"><i class="fas fa-pen"></i></button>
+                            <button class="btn-icon delete" onclick="deleteAd(${i})"><i class="fas fa-trash"></i></button>
+                            <button class="btn-icon" style="background:#f59e0b" onclick="toggleAd(${i})"><i class="fas fa-power-off"></i></button>
+                        </div>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function deleteAd(i) {
+            if (confirm("حذف الإعلان؟")) {
+                const l = getAds();
+                l.splice(i, 1);
+                localStorage.setItem(KEYS.ads, JSON.stringify(l));
+                renderAds();
+            }
+        }
+
+        function toggleAd(i) {
+            const l = getAds();
+            l[i].active = !l[i].active;
+            localStorage.setItem(KEYS.ads, JSON.stringify(l));
+            renderAds();
+        }
+
+        // ==================== المودال والواجهة ====================
+
+        function openProductModal(idx = null) {
+            document.getElementById('productModal').classList.add('show');
+            const preview = document.getElementById('pPreview');
+            const fileInput = document.getElementById('pImgFile');
+
+            // تنظيف الحقل
+            fileInput.value = "";
+            delete fileInput.dataset.compressed;
+
+            if (idx !== null) {
+                const p = getProducts()[idx];
+                document.getElementById('pModalTitle').textContent = "تعديل المنتج";
+                document.getElementById('pId').value = idx;
+                document.getElementById('pName').value = p.name;
+                document.getElementById('pPrice').value = p.price;
+                document.getElementById('pDisc').value = p.discountPrice || "";
+                document.getElementById('pCat').value = p.category;
+                if (p.image) {
+                    preview.src = p.image;
+                    preview.style.display = 'block';
+                } else {
+                    preview.style.display = 'none';
+                }
+            } else {
+                document.getElementById('pModalTitle').textContent = "منتج جديد";
+                document.getElementById('pId').value = "-1";
+                document.querySelectorAll('#productModal input').forEach(i => {
+                    if (i.type != 'file' && i.type != 'hidden') i.value = ''
+                });
+                preview.style.display = 'none';
+            }
+        }
+
+        function openAdModal(idx = null) {
+            document.getElementById('adModal').classList.add('show');
+            const preview = document.getElementById('adPreview');
+            const fileInput = document.getElementById('adImgFile');
+
+            fileInput.value = "";
+            delete fileInput.dataset.compressed;
+
+            if (idx !== null) {
+                const ad = getAds()[idx];
+                document.getElementById('adModalTitle').textContent = "تعديل الإعلان";
+                document.getElementById('adId').value = idx;
+                document.getElementById('adTitle').value = ad.title;
+                document.getElementById('adText').value = ad.text;
+                if (ad.image) {
+                    preview.src = ad.image;
+                    preview.style.display = 'block';
+                } else {
+                    preview.style.display = 'none';
+                }
+            } else {
+                document.getElementById('adModalTitle').textContent = "إعلان جديد";
+                document.getElementById('adId').value = "-1";
+                document.querySelectorAll('#adModal input').forEach(i => {
+                    if (i.type != 'file' && i.type != 'hidden') i.value = ''
+                });
+                preview.style.display = 'none';
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('show');
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.menu-list li').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId + '-tab').classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        function logout() {
+            if (confirm("تسجيل خروج؟")) {
+                sessionStorage.removeItem('admin_logged');
+                window.location.href = 'login.html';
+            }
+        }
+
+        function factoryReset() {
+            if (confirm("⚠️ تحذير: سيتم حذف جميع البيانات!\nهل أنت متأكد؟")) {
+                localStorage.clear();
+                alert("تم تنظيف الذاكرة ✅");
+                location.reload();
+            }
+        }
+
+        function loadSettings() {
+            const s = JSON.parse(localStorage.getItem(KEYS.settings) || "{}");
+            if (s.storePhone) document.getElementById('setPhone').value = s.storePhone;
+            if (s.whatsappNumber) document.getElementById('setWhatsapp').value = s.whatsappNumber;
+        }
+
+        function saveSettings() {
+            const s = {
+                storePhone: document.getElementById('setPhone').value,
+                whatsappNumber: document.getElementById('setWhatsapp').value
+            };
+            localStorage.setItem(KEYS.settings, JSON.stringify(s));
+
+            const pass = document.getElementById('setAdminPass').value;
+            if (pass) {
+                localStorage.setItem(KEYS.adminPass, pass);
+                alert("تم الحفظ ✅");
+            } else {
+                alert("تم الحفظ ✅");
+            }
+        }
+    </script>
+</body>
+
+</html>

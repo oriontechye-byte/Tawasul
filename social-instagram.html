@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>تحويل إلى إنستجرام</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>يتم تحويلك إلى حساب إنستجرام مركز التواصل...</h2>
+    <p>إذا لم يتم التحويل تلقائياً خلال ثوانٍ، <a id="fallbackLink" href="#">اضغط هنا</a></p>
+
+    <script>
+        let settings = {};
+        try {
+            settings = JSON.parse(localStorage.getItem("tawasul_settings") || "{}");
+        } catch (e) {
+            settings = {};
+        }
+
+        const ig = settings.instagram || "https://www.instagram.com/altawasulcenter2?igsh=MTNqbzNlMW5pZzZmbQ==";
+        document.getElementById("fallbackLink").href = ig;
+        window.location.replace(ig);
+    </script>
+</body>
+
+</html>

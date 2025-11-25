@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول المدير | مركز التواصل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+         :root {
+            --primary-color: #b30000;
+            --bg-color: #0f172a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .login-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary-color);
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        h2 {
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+        }
+        
+        p.subtitle {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            background: rgba(15, 23, 42, 0.9);
+        }
+        
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .btn-login:hover {
+            background: #900000;
+            transform: translateY(-2px);
+        }
+        
+        .error-msg {
+            display: none;
+            background: rgba(220, 38, 38, 0.2);
+            color: #fca5a5;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        
+        .home-link {
+            display: block;
+            margin-top: 25px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        
+        .home-link:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <div class="icon-box"><i class="fas fa-user-shield"></i></div>
+        <h2>لوحة التحكم</h2>
+        <p class="subtitle">يرجى تسجيل الدخول للمتابعة</p>
+
+        <div class="input-group">
+            <input type="password" id="passwordInput" placeholder="كلمة المرور" onkeypress="handleEnter(event)">
+            <i class="fas fa-lock"></i>
+        </div>
+
+        <button type="button" onclick="checkLogin()" class="btn-login">
+            دخول النظام <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <div id="errorMsg" class="error-msg">
+            <i class="fas fa-exclamation-circle"></i> كلمة المرور غير صحيحة!
+        </div>
+
+        <a href="../index.html" class="home-link">
+            <i class="fas fa-home"></i> العودة للمتجر الرئيسي
+        </a>
+    </div>
+
+    <script>
+        // دالة الدخول (بسيطة ومباشرة)
+        function checkLogin() {
+            const passInput = document.getElementById('passwordInput');
+            const errorMsg = document.getElementById('errorMsg');
+
+            // كلمة المرور
+            const password = passInput.value;
+            const storedPass = localStorage.getItem("alt_admin_password") || "admin123";
+
+            if (password === storedPass) {
+                // ✅ كلمة المرور صحيحة
+                sessionStorage.setItem('admin_logged', 'true');
+
+                // الانتقال فوراً
+                window.location.href = "dashboard.html";
+            } else {
+                // ❌ كلمة المرور خطأ
+                errorMsg.style.display = 'block';
+                // تأثير الاهتزاز
+                const card = document.querySelector('.login-card');
+                card.style.animation = 'none';
+                card.offsetHeight;
+                card.style.animation = 'shake 0.5s';
+            }
+        }
+
+        // دالة تشغيل زر Enter
+        function handleEnter(e) {
+            if (e.key === "Enter") {
+                checkLogin();
+            }
+        }
+
+        // ستايل الاهتزاز
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>
